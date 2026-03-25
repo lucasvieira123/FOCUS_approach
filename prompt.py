@@ -1,6 +1,37 @@
 from file import get_str
 
 def build_prompt(scenario):
+
+  context = """
+    Execution Trace Table:
+
+    | Time | Height (h) | Dist. Target (dt) | Battery Level (b) | Armed Status | Wind Speed | Humidity | Vibration | Action           | Anticipated Scenario | SAT  |
+    |------|------------|-------------------|-------------------|--------------|------------|----------|-----------|------------------|----------------------|------|
+    | t0   | 0.0        | 100.0             | 100.0             | False        | 10.2       | 60.0     | 0.68      | -                | -                    | -    |
+    | t1   | 0.0        | 100.0             | 100.0             | True         | 10.0       | 60.2     | 0.71      | takeoff_act      | TakeOff              | True |
+    | t2   | 105.0      | 100.0             | 90.0              | True         | 9.7        | 60.4     | 0.73      | checkstatus_act  | Check Status         | True |
+    | t3   | 102.0      | 100.0             | 89.0              | True         | 9.5        | 60.6     | 0.69      | flying_act       | Flying               | True |
+    | t4   | 104.0      | 50.0              | 80.0              | True         | 9.2        | 61.0     | 0.72      | flying_act       | Flying               | False|
+    | t5   | 15.0       | 38.0              | 60.0              | True         | 8.8        | 60.8     | 0.70      | -                | -                    | -    |
+
+    Tasks:
+
+    1. Identify the moment where the system transitions from a successful execution (SAT = True) to a failure (SAT = False).
+    2. Explain why the scenario at that moment is considered an unanticipated scenario.
+    3. Using logical negation, derive the unanticipated condition based on the violation observed in the table.
+    4. Analyze the contextual parameter "Vibration" across the timeline and explain its possible role in the failure.
+    5. Infer a diagnosed condition (root cause) based on the trace data.
+    6. Construct the corresponding Diagnosed Scenario using the GWDT structure:
+      - Given
+      - When
+      - Do (use TBD)
+      - Then
+    7. Suggest a possible reactive adaptation strategy based on scenario similarity (e.g., modifying speed or behavior).
+    8. Explain how this new knowledge could be incorporated into the system for future adaptation.
+
+    Ensure your reasoning is step-by-step, data-driven, and aligned with the Deja-vu approach.
+    """
+
   scenario = str(scenario)
   prompt = """
       You are an intelligent reasoning agent responsible for analyzing and adapting the behavior of an autonomous drone delivery system operating in urban environments.
@@ -153,6 +184,6 @@ def build_prompt(scenario):
 
       Output format:
       Provide structured and clear answers. Prefer a structured format (e.g., JSON or well-organized text), but include reasoning in natural language for each plan.
-  """ + f"\n\nPOSSIBLE COMMANDS TO CREATE THE PLAN:\n {get_str()}\n\n"+f"\nThe diagnosed scenario is: \n{scenario}"
+  """ + f"\n\nEXTRA CONTEXT: \n{context}\n\nPOSSIBLE COMMANDS TO CREATE THE PLAN:\n {get_str()}\n\n"+f"\nThe diagnosed scenario is: \n{scenario}"
 
   return prompt
